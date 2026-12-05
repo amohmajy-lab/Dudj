@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>تصحيح الفاتحة</title>
+<meta name="description" content="تعلّم قراءة سورة الفاتحة قراءة صحيحة برواية حفص عن عاصم: اقرأ بصوتك، ويصحّح لك التطبيق كلمةً كلمة.">
+<meta property="og:title" content="تصحيح الفاتحة">
+<meta property="og:description" content="اقرأ الفاتحة بصوتك، ويصحّح لك التطبيق كلمةً كلمة، على ثلاثة مستويات.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script>
+/* فحص الأعطال: إذا تعطّل شيء يظهر سببه أسفل الصفحة */
+function __diag(t){var d=document.getElementById("diag");if(!d){setTimeout(function(){__diag(t)},50);return}d.hidden=false;var p=document.createElement("div");p.textContent=t;d.appendChild(p)}
+window.addEventListener("error",function(e){
+  if(e.target&&e.target.tagName==="SCRIPT"){__diag("تعذّر تحميل الملف: "+e.target.getAttribute("src"));return}
+  if(e.message){__diag("خطأ: "+e.message+" — "+String(e.filename||"").split("/").pop()+" سطر "+e.lineno)}
+},true);
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>تصحيح الفاتحة</h1>
+      <p class="sub">استمع، ثم اقرأ بصوتك، ويصحّح لك التطبيق كلمةً كلمة.</p>
+    </div>
+    <span class="riwaya">رواية حفص عن عاصم</span>
+  </header>
+
+  <div class="settings">
+    <span>طريقة السماع:</span>
+    <div class="seg" role="group" aria-label="طريقة السماع">
+      <button id="eng-browser" aria-pressed="true">سريع</button>
+      <button id="eng-whisper" aria-pressed="false">دقيق (ذكاء اصطناعي)</button>
+    </div>
+    <label class="toggle"><input type="checkbox" id="voice-on" checked> التصحيح بالصوت</label>
+    <div id="load" hidden style="display:flex;align-items:center;gap:8px;flex:1 1 220px">
+      <span id="load-t">تحميل الموديل…</span><div class="loadbar"><i id="load-bar"></i></div>
+    </div>
+  </div>
+
+  <nav class="levels" role="tablist" id="levels"></nav>
+  <main id="view"></main>
+
+  <div id="diag" class="note" hidden><b>صوّر هذا المربع وأرسله للدعم:</b></div>
+  <footer>
+    محتوى التصحيح مُراجَع مع مُقرئ مُجاز. التصحيح الآلي يساعدك ولا يغني عن معلّم.
+    في الوضع «السريع» يُرسل المتصفح صوتك لخدمة التعرّف على الكلام في متصفحك، وفي الوضع «الدقيق» يبقى صوتك على جهازك. لا نحفظ تسجيلاتك.
+    · <button class="btn ghost" id="reset" style="font-size:.75rem;padding:2px 10px">ابدأ من جديد</button>
+  </footer>
+</div>
+<script src="data.js"></script>
+<script src="engines.js"></script>
+<script src="app.js"></script>
+<script>
+if(typeof CONFIG==="undefined")__diag("الملف data.js لم يعمل");
+if(typeof Engines==="undefined")__diag("الملف engines.js لم يعمل");
+if(!document.querySelector("#levels button"))__diag("الملف app.js لم يعمل");
+</script>
+</body>
+</html>
